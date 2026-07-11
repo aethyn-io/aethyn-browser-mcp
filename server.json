@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aethynio/aethyn-browser-mcp",
+  "description": "Local Playwright browser through residential proxies — agent picks country + sticky identity",
+  "repository": {
+    "url": "https://github.com/aethynio/aethyn-browser-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.aethyn.io",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "aethyn-browser-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AETHYN_USERNAME",
+          "description": "Aethyn proxy username (e.g. aethyn-XXXXX). Omit if using a custom proxy via PROXY_*.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AETHYN_PASSWORD",
+          "description": "Aethyn proxy password (or PROXY_PASSWORD for a custom proxy).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AETHYN_DEFAULT_TIER",
+          "description": "Default proxy tier: premium (port 2099) or elite (port 5499).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
