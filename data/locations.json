@@ -1,0 +1,1657 @@
+{
+  "_readme": "Country/city/state list for the Aethyn Browser MCP. Codes are ISO-3166-1 alpha-2 (lowercase). 'cities' and 'states' are single lowercase alphanumeric tokens (no spaces/dashes/punctuation) as required by the proxy username geo format — e.g. 'New York' -> 'newyork'. Cities enable Elite-tier city targeting. This list is a discovery/validation aid, not an exhaustive coverage guarantee. Community PRs to add countries, cities, or states are welcome.",
+  "countries": [
+    {
+      "code": "af",
+      "name": "Afghanistan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ax",
+      "name": "Åland Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "al",
+      "name": "Albania",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "dz",
+      "name": "Algeria",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "as",
+      "name": "American Samoa",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ad",
+      "name": "Andorra",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ao",
+      "name": "Angola",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ai",
+      "name": "Anguilla",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "aq",
+      "name": "Antarctica",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ag",
+      "name": "Antigua and Barbuda",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ar",
+      "name": "Argentina",
+      "cities": [
+        "buenosaires",
+        "cordoba",
+        "rosario",
+        "mendoza",
+        "laplata"
+      ],
+      "states": []
+    },
+    {
+      "code": "am",
+      "name": "Armenia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "aw",
+      "name": "Aruba",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "au",
+      "name": "Australia",
+      "cities": [
+        "sydney",
+        "melbourne",
+        "brisbane",
+        "perth",
+        "adelaide"
+      ],
+      "states": []
+    },
+    {
+      "code": "at",
+      "name": "Austria",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bs",
+      "name": "Bahamas",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bh",
+      "name": "Bahrain",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bd",
+      "name": "Bangladesh",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bb",
+      "name": "Barbados",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "by",
+      "name": "Belarus",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "be",
+      "name": "Belgium",
+      "cities": [
+        "brussels",
+        "antwerp",
+        "ghent",
+        "bruges",
+        "liege"
+      ],
+      "states": []
+    },
+    {
+      "code": "bz",
+      "name": "Belize",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bj",
+      "name": "Benin",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bm",
+      "name": "Bermuda",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bt",
+      "name": "Bhutan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bo",
+      "name": "Bolivia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bq",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ba",
+      "name": "Bosnia and Herzegovina",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bw",
+      "name": "Botswana",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bv",
+      "name": "Bouvet Island",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "br",
+      "name": "Brazil",
+      "cities": [
+        "saopaulo",
+        "riodejaneiro",
+        "brasilia",
+        "salvador",
+        "fortaleza"
+      ],
+      "states": []
+    },
+    {
+      "code": "io",
+      "name": "British Indian Ocean Territory",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bn",
+      "name": "Brunei Darussalam",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bg",
+      "name": "Bulgaria",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bf",
+      "name": "Burkina Faso",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bi",
+      "name": "Burundi",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cv",
+      "name": "Cabo Verde",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kh",
+      "name": "Cambodia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cm",
+      "name": "Cameroon",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "cities": [
+        "toronto",
+        "montreal",
+        "vancouver",
+        "calgary",
+        "ottawa"
+      ],
+      "states": []
+    },
+    {
+      "code": "ky",
+      "name": "Cayman Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cf",
+      "name": "Central African Republic",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "td",
+      "name": "Chad",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cl",
+      "name": "Chile",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cn",
+      "name": "China",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cx",
+      "name": "Christmas Island",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cc",
+      "name": "Cocos (Keeling) Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "co",
+      "name": "Colombia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "km",
+      "name": "Comoros",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cg",
+      "name": "Congo",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cd",
+      "name": "Congo, Democratic Republic of the",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ck",
+      "name": "Cook Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cr",
+      "name": "Costa Rica",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ci",
+      "name": "Côte d'Ivoire",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "hr",
+      "name": "Croatia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cu",
+      "name": "Cuba",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cw",
+      "name": "Curaçao",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cy",
+      "name": "Cyprus",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "cz",
+      "name": "Czechia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "dk",
+      "name": "Denmark",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "dj",
+      "name": "Djibouti",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "dm",
+      "name": "Dominica",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "do",
+      "name": "Dominican Republic",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ec",
+      "name": "Ecuador",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "eg",
+      "name": "Egypt",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sv",
+      "name": "El Salvador",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gq",
+      "name": "Equatorial Guinea",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "er",
+      "name": "Eritrea",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ee",
+      "name": "Estonia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sz",
+      "name": "Eswatini",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "et",
+      "name": "Ethiopia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "fk",
+      "name": "Falkland Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "fo",
+      "name": "Faroe Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "fj",
+      "name": "Fiji",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "fi",
+      "name": "Finland",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "fr",
+      "name": "France",
+      "cities": [
+        "paris",
+        "marseille",
+        "lyon",
+        "toulouse",
+        "nice"
+      ],
+      "states": []
+    },
+    {
+      "code": "gf",
+      "name": "French Guiana",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pf",
+      "name": "French Polynesia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tf",
+      "name": "French Southern Territories",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ga",
+      "name": "Gabon",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gm",
+      "name": "Gambia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ge",
+      "name": "Georgia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "de",
+      "name": "Germany",
+      "cities": [
+        "berlin",
+        "munich",
+        "hamburg",
+        "frankfurt",
+        "cologne"
+      ],
+      "states": []
+    },
+    {
+      "code": "gh",
+      "name": "Ghana",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gi",
+      "name": "Gibraltar",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gr",
+      "name": "Greece",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gl",
+      "name": "Greenland",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gd",
+      "name": "Grenada",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gp",
+      "name": "Guadeloupe",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gu",
+      "name": "Guam",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gt",
+      "name": "Guatemala",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gg",
+      "name": "Guernsey",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gn",
+      "name": "Guinea",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gw",
+      "name": "Guinea-Bissau",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "gy",
+      "name": "Guyana",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ht",
+      "name": "Haiti",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "hm",
+      "name": "Heard Island and McDonald Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "va",
+      "name": "Holy See",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "hn",
+      "name": "Honduras",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "hk",
+      "name": "Hong Kong",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "hu",
+      "name": "Hungary",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "is",
+      "name": "Iceland",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "in",
+      "name": "India",
+      "cities": [
+        "mumbai",
+        "delhi",
+        "bangalore",
+        "hyderabad",
+        "chennai"
+      ],
+      "states": []
+    },
+    {
+      "code": "id",
+      "name": "Indonesia",
+      "cities": [
+        "jakarta",
+        "surabaya",
+        "bandung",
+        "medan",
+        "semarang"
+      ],
+      "states": []
+    },
+    {
+      "code": "ir",
+      "name": "Iran",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "iq",
+      "name": "Iraq",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ie",
+      "name": "Ireland",
+      "cities": [
+        "dublin",
+        "cork",
+        "limerick",
+        "galway",
+        "waterford"
+      ],
+      "states": []
+    },
+    {
+      "code": "im",
+      "name": "Isle of Man",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "il",
+      "name": "Israel",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "it",
+      "name": "Italy",
+      "cities": [
+        "rome",
+        "milan",
+        "naples",
+        "turin",
+        "florence"
+      ],
+      "states": []
+    },
+    {
+      "code": "jm",
+      "name": "Jamaica",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "jp",
+      "name": "Japan",
+      "cities": [
+        "tokyo",
+        "osaka",
+        "yokohama",
+        "nagoya",
+        "fukuoka"
+      ],
+      "states": []
+    },
+    {
+      "code": "je",
+      "name": "Jersey",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "jo",
+      "name": "Jordan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kz",
+      "name": "Kazakhstan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ke",
+      "name": "Kenya",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ki",
+      "name": "Kiribati",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kp",
+      "name": "Korea, Democratic People's Republic of",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kr",
+      "name": "Korea, Republic of",
+      "cities": [
+        "seoul",
+        "busan",
+        "incheon",
+        "daegu",
+        "daejeon"
+      ],
+      "states": []
+    },
+    {
+      "code": "kw",
+      "name": "Kuwait",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kg",
+      "name": "Kyrgyzstan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "la",
+      "name": "Lao People's Democratic Republic",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lv",
+      "name": "Latvia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lb",
+      "name": "Lebanon",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ls",
+      "name": "Lesotho",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lr",
+      "name": "Liberia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ly",
+      "name": "Libya",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "li",
+      "name": "Liechtenstein",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lt",
+      "name": "Lithuania",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lu",
+      "name": "Luxembourg",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mo",
+      "name": "Macao",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mg",
+      "name": "Madagascar",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mw",
+      "name": "Malawi",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "my",
+      "name": "Malaysia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mv",
+      "name": "Maldives",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ml",
+      "name": "Mali",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mt",
+      "name": "Malta",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mh",
+      "name": "Marshall Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mq",
+      "name": "Martinique",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mr",
+      "name": "Mauritania",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mu",
+      "name": "Mauritius",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "yt",
+      "name": "Mayotte",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mx",
+      "name": "Mexico",
+      "cities": [
+        "mexicocity",
+        "guadalajara",
+        "monterrey",
+        "puebla",
+        "tijuana"
+      ],
+      "states": []
+    },
+    {
+      "code": "fm",
+      "name": "Micronesia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "md",
+      "name": "Moldova",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mc",
+      "name": "Monaco",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mn",
+      "name": "Mongolia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "me",
+      "name": "Montenegro",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ms",
+      "name": "Montserrat",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ma",
+      "name": "Morocco",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mz",
+      "name": "Mozambique",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mm",
+      "name": "Myanmar",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "na",
+      "name": "Namibia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "nr",
+      "name": "Nauru",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "np",
+      "name": "Nepal",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "nl",
+      "name": "Netherlands",
+      "cities": [
+        "amsterdam",
+        "rotterdam",
+        "thehague",
+        "utrecht",
+        "eindhoven"
+      ],
+      "states": []
+    },
+    {
+      "code": "nc",
+      "name": "New Caledonia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "nz",
+      "name": "New Zealand",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ni",
+      "name": "Nicaragua",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ne",
+      "name": "Niger",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ng",
+      "name": "Nigeria",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "nu",
+      "name": "Niue",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "nf",
+      "name": "Norfolk Island",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mk",
+      "name": "North Macedonia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mp",
+      "name": "Northern Mariana Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "no",
+      "name": "Norway",
+      "cities": [
+        "oslo",
+        "bergen",
+        "trondheim",
+        "stavanger",
+        "drammen"
+      ],
+      "states": []
+    },
+    {
+      "code": "om",
+      "name": "Oman",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pk",
+      "name": "Pakistan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pw",
+      "name": "Palau",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ps",
+      "name": "Palestine, State of",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pa",
+      "name": "Panama",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pg",
+      "name": "Papua New Guinea",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "py",
+      "name": "Paraguay",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pe",
+      "name": "Peru",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ph",
+      "name": "Philippines",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pn",
+      "name": "Pitcairn",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pl",
+      "name": "Poland",
+      "cities": [
+        "warsaw",
+        "krakow",
+        "lodz",
+        "wroclaw",
+        "poznan"
+      ],
+      "states": []
+    },
+    {
+      "code": "pt",
+      "name": "Portugal",
+      "cities": [
+        "lisbon",
+        "porto",
+        "braga",
+        "coimbra",
+        "faro"
+      ],
+      "states": []
+    },
+    {
+      "code": "pr",
+      "name": "Puerto Rico",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "qa",
+      "name": "Qatar",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "re",
+      "name": "Réunion",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ro",
+      "name": "Romania",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ru",
+      "name": "Russian Federation",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "rw",
+      "name": "Rwanda",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "bl",
+      "name": "Saint Barthélemy",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sh",
+      "name": "Saint Helena",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "kn",
+      "name": "Saint Kitts and Nevis",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "lc",
+      "name": "Saint Lucia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "mf",
+      "name": "Saint Martin (French part)",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "pm",
+      "name": "Saint Pierre and Miquelon",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "vc",
+      "name": "Saint Vincent and the Grenadines",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ws",
+      "name": "Samoa",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sm",
+      "name": "San Marino",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "st",
+      "name": "Sao Tome and Principe",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sa",
+      "name": "Saudi Arabia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sn",
+      "name": "Senegal",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "rs",
+      "name": "Serbia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sc",
+      "name": "Seychelles",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sl",
+      "name": "Sierra Leone",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sg",
+      "name": "Singapore",
+      "cities": [
+        "singapore"
+      ],
+      "states": []
+    },
+    {
+      "code": "sx",
+      "name": "Sint Maarten (Dutch part)",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sk",
+      "name": "Slovakia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "si",
+      "name": "Slovenia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sb",
+      "name": "Solomon Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "so",
+      "name": "Somalia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "za",
+      "name": "South Africa",
+      "cities": [
+        "johannesburg",
+        "capetown",
+        "durban",
+        "pretoria",
+        "portelizabeth"
+      ],
+      "states": []
+    },
+    {
+      "code": "gs",
+      "name": "South Georgia and the South Sandwich Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ss",
+      "name": "South Sudan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "es",
+      "name": "Spain",
+      "cities": [
+        "madrid",
+        "barcelona",
+        "valencia",
+        "seville",
+        "bilbao"
+      ],
+      "states": []
+    },
+    {
+      "code": "lk",
+      "name": "Sri Lanka",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sd",
+      "name": "Sudan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sr",
+      "name": "Suriname",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "sj",
+      "name": "Svalbard and Jan Mayen",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "se",
+      "name": "Sweden",
+      "cities": [
+        "stockholm",
+        "gothenburg",
+        "malmo",
+        "uppsala",
+        "vasteras"
+      ],
+      "states": []
+    },
+    {
+      "code": "ch",
+      "name": "Switzerland",
+      "cities": [
+        "zurich",
+        "geneva",
+        "basel",
+        "bern",
+        "lausanne"
+      ],
+      "states": []
+    },
+    {
+      "code": "sy",
+      "name": "Syrian Arab Republic",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tw",
+      "name": "Taiwan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tj",
+      "name": "Tajikistan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tz",
+      "name": "Tanzania",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "th",
+      "name": "Thailand",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tl",
+      "name": "Timor-Leste",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tg",
+      "name": "Togo",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tk",
+      "name": "Tokelau",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "to",
+      "name": "Tonga",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tt",
+      "name": "Trinidad and Tobago",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tn",
+      "name": "Tunisia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tr",
+      "name": "Türkiye",
+      "cities": [
+        "istanbul",
+        "ankara",
+        "izmir",
+        "bursa",
+        "antalya"
+      ],
+      "states": []
+    },
+    {
+      "code": "tm",
+      "name": "Turkmenistan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tc",
+      "name": "Turks and Caicos Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "tv",
+      "name": "Tuvalu",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ug",
+      "name": "Uganda",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ua",
+      "name": "Ukraine",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "cities": [
+        "dubai",
+        "abudhabi",
+        "sharjah",
+        "alain",
+        "ajman"
+      ],
+      "states": []
+    },
+    {
+      "code": "gb",
+      "name": "United Kingdom",
+      "cities": [
+        "london",
+        "manchester",
+        "birmingham",
+        "glasgow",
+        "leeds"
+      ],
+      "states": []
+    },
+    {
+      "code": "us",
+      "name": "United States",
+      "cities": [
+        "newyork",
+        "losangeles",
+        "chicago",
+        "houston",
+        "miami"
+      ],
+      "states": []
+    },
+    {
+      "code": "um",
+      "name": "United States Minor Outlying Islands",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "uy",
+      "name": "Uruguay",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "uz",
+      "name": "Uzbekistan",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "vu",
+      "name": "Vanuatu",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ve",
+      "name": "Venezuela",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "vn",
+      "name": "Viet Nam",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "vg",
+      "name": "Virgin Islands (British)",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "vi",
+      "name": "Virgin Islands (U.S.)",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "wf",
+      "name": "Wallis and Futuna",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "eh",
+      "name": "Western Sahara",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "ye",
+      "name": "Yemen",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "zm",
+      "name": "Zambia",
+      "cities": [],
+      "states": []
+    },
+    {
+      "code": "zw",
+      "name": "Zimbabwe",
+      "cities": [],
+      "states": []
+    }
+  ]
+}

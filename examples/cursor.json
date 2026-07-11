@@ -1,0 +1,13 @@
+{
+  "//": "Cursor — add to ~/.cursor/mcp.json (global) or .cursor/mcp.json (per-project). Run `npx playwright install chromium` once first.",
+  "mcpServers": {
+    "aethyn-browser": {
+      "command": "npx",
+      "args": ["-y", "aethyn-browser-mcp"],
+      "env": {
+        "AETHYN_USERNAME": "aethyn-XXXXX",
+        "AETHYN_PASSWORD": "your-proxy-password"
+      }
+    }
+  }
+}

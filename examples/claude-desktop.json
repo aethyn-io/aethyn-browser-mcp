@@ -1,0 +1,14 @@
+{
+  "//": "Claude Desktop — add this to claude_desktop_config.json (Settings → Developer → Edit Config). Run `npx playwright install chromium` once first.",
+  "mcpServers": {
+    "aethyn-browser": {
+      "command": "npx",
+      "args": ["-y", "aethyn-browser-mcp"],
+      "env": {
+        "AETHYN_USERNAME": "aethyn-XXXXX",
+        "AETHYN_PASSWORD": "your-proxy-password",
+        "AETHYN_DEFAULT_TIER": "premium"
+      }
+    }
+  }
+}

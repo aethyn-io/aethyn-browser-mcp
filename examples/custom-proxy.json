@@ -1,0 +1,16 @@
+{
+  "//": "Bring your own proxy — any HTTP provider. PROXY_USERNAME_TEMPLATE describes how targeting is encoded in the username; [ ... ] segments drop when empty, and {country}/{city}/{state}/{session}/{lifetime} are filled from the agent's call. For a plain fixed proxy with no geo, use \"{username}\".",
+  "mcpServers": {
+    "browser": {
+      "command": "npx",
+      "args": ["-y", "aethyn-browser-mcp"],
+      "env": {
+        "PROXY_HOST": "gate.your-provider.com",
+        "PROXY_PORT": "7000",
+        "PROXY_USERNAME": "your-user",
+        "PROXY_PASSWORD": "your-pass",
+        "PROXY_USERNAME_TEMPLATE": "{username}-country-{country}[-city-{city}]-session-{session}-lifetime-{lifetime}"
+      }
+    }
+  }
+}
