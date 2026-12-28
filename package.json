@@ -1,6 +1,6 @@
 {
   "name": "aethyn-browser-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.aethynio/aethyn-browser-mcp",
   "description": "MCP server that drives a local Playwright browser through residential proxies — the AI agent picks the country/city and holds one sticky identity per task. Defaults to Aethyn; works with any HTTP proxy.",
   "type": "module",
@@ -17,6 +17,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
     "postinstall": "node scripts/install-browser.mjs",
     "prepublishOnly": "npm run build"
   },
@@ -44,9 +45,9 @@
     "url": "git+https://github.com/aethynio/aethyn-browser-mcp.git"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
-    "playwright": "^1.48.0",
-    "zod": "^3.23.8"
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "playwright": "^1.55.1",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^22.7.0",
