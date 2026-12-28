@@ -46,12 +46,13 @@ mcp-publisher login github
 
 Follow the device-code prompt and **authorize with the aethynio GitHub account**. If you authorize as a different account, publish fails with "you do not have permission to publish this server".
 
-## 4. Validate + publish
+## 4. Publish
 
 ```bash
-mcp-publisher publish --dry-run     # validates server.json locally
 mcp-publisher publish
 ```
+
+> **Do not pass `--dry-run`** — in the current CLI it is **not** validate-only; it actually publishes. If you run it and then `publish`, the second call returns `cannot publish duplicate version` (which just means the "dry run" already published it — check the registry to confirm it's live).
 
 ## 5. Verify
 
@@ -66,6 +67,7 @@ You should see the server's metadata in the JSON response.
 - **Order matters:** npm `0.1.1` (with `mcpName`) must be live *before* `mcp-publisher publish` — the registry fetches the npm `package.json` to confirm the match.
 - `Registry validation failed for package` → `mcpName` missing or mismatched in the published npm version.
 - `You do not have permission` / `Namespace not authorized` → the GitHub login isn't the aethynio account.
+- `cannot publish duplicate version` → that version is already live (it succeeded). To publish again, bump the version in `package.json` **and** `server.json`, `npm publish`, then `mcp-publisher publish`.
 - The registry is in **preview** — data resets are possible before GA.
 - **Next releases:** bump the version in `package.json` **and** in `server.json` (both the top-level `version` and `packages[0].version`), `npm publish`, then `mcp-publisher publish` again.
 - Already-covered downstream: mcp.so / Glama / PulseMCP crawl the registry automatically. Separate, optional: [Smithery](https://smithery.ai) (needs a `smithery.yaml`) and a PR into [`punkpeye/awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers).

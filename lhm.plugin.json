@@ -1,0 +1,287 @@
+{
+  "identifier": "aethynio-aethyn-browser-mcp",
+  "name": "Aethyn Browser MCP",
+  "version": "0.1.2",
+  "description": "Drive a real local Playwright browser through residential proxies. The AI agent picks the country (and city on Elite) and keeps one sticky identity per task. Uses Aethyn by default and works with any HTTP proxy.",
+  "author": "Aethyn",
+  "authorUrl": "https://www.aethyn.io",
+  "homepage": "https://www.aethyn.io",
+  "category": "developer",
+  "tags": [
+    "browser",
+    "playwright",
+    "proxy",
+    "residential-proxy",
+    "web-scraping",
+    "geo-targeting",
+    "automation"
+  ],
+  "tools": [
+    {
+      "name": "aethyn_launch_browser",
+      "title": "Launch proxied browser",
+      "description": "Launch a local Chromium routed through a residential proxy exit in a chosen country (and city/state on the Elite tier). Returns a session_id the other aethyn_* tools use. Each session is one sticky identity — a pinned exit IP for the whole task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "ISO-3166-1 alpha-2 country code, e.g. 'jp', 'de', 'us'."
+          },
+          "city": {
+            "description": "City for Elite-tier targeting, e.g. 'tokyo'. Requires tier:'elite'.",
+            "type": "string"
+          },
+          "state": {
+            "description": "State/region for Elite-tier targeting. Requires tier:'elite'.",
+            "type": "string"
+          },
+          "tier": {
+            "description": "Proxy tier. Elite unlocks city/state targeting. Default 'premium'.",
+            "type": "string",
+            "enum": [
+              "premium",
+              "elite"
+            ]
+          },
+          "session": {
+            "description": "Your task id. Reuse the same value to pin the same exit IP. Letters/digits/underscore only. Omit to auto-generate.",
+            "type": "string"
+          },
+          "lifetime_min": {
+            "description": "Sticky lifetime in minutes (1–1440, default 10).",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "headless": {
+            "description": "Run headless. Default true.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_navigate",
+      "title": "Navigate",
+      "description": "Navigate the session's browser to a URL and wait for load. Returns the HTTP status, final URL, and page title — read the page with aethyn_get_content to judge the response yourself. Public data only — respect robots.txt, rate limits, and each site's terms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "session_id",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_get_content",
+      "title": "Get page content",
+      "description": "Return the current page's content cleaned for reading (markdown by default). Use after navigating to extract data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "text",
+              "html",
+              "markdown"
+            ]
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_snapshot",
+      "title": "Accessibility snapshot",
+      "description": "Return a structured accessibility snapshot (roles, names, and [ref=..] handles) of the page. Pass those refs to aethyn_click / aethyn_type. No screenshots needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_click",
+      "title": "Click",
+      "description": "Click an element. Prefer a 'ref' from aethyn_snapshot (e.g. 'e12'); or pass a 'selector' (CSS, or Playwright role=/text= engine).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "ref": {
+            "description": "Element ref from aethyn_snapshot, e.g. 'e12'.",
+            "type": "string"
+          },
+          "selector": {
+            "description": "Fallback selector (CSS, role=..., or text=...).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_type",
+      "title": "Type text",
+      "description": "Type text into an input. Prefer a 'ref' from aethyn_snapshot; or a 'selector'. Set submit:true to press Enter after.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "submit": {
+            "description": "Press Enter after typing.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "session_id",
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_check_exit_ip",
+      "title": "Verify exit IP / geo",
+      "description": "Fetch IP info THROUGH the session's proxy so you can verify the exit country/city actually landed before trusting the page. Returns ip, country, city, org/ASN, and a best-effort is_residential flag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_new_identity",
+      "title": "Rotate identity",
+      "description": "Rotate the session to a fresh residential exit (new IP, same country) and clear cookies. Use between independent tasks or after a soft-block.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_close",
+      "title": "Close session",
+      "description": "Close the session's browser context and free memory. Call this when a task is done.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aethyn_list_countries",
+      "title": "List countries / cities",
+      "description": "List available exit countries (and Elite-tier cities where known). Discover geo options at runtime before launching.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "with_cities": {
+            "description": "Only return countries that have known cities.",
+            "type": "boolean"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
