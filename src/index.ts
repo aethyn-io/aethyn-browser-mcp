@@ -13,7 +13,7 @@ async function main(): Promise<void> {
   const settings = loadSettings();
   const mgr = new SessionManager(settings);
 
-  const server = new McpServer({ name: "aethyn-browser-mcp", version: "0.1.2" });
+  const server = new McpServer({ name: "aethyn-browser-mcp", version: "0.1.3" });
   registerTools(server, mgr, settings);
 
   const transport = new StdioServerTransport();

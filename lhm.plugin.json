@@ -1,7 +1,7 @@
 {
   "identifier": "aethynio-aethyn-browser-mcp",
   "name": "Aethyn Browser MCP",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Drive a real local Playwright browser through residential proxies. The AI agent picks the country (and city on Elite) and keeps one sticky identity per task. Uses Aethyn by default and works with any HTTP proxy.",
   "author": "Aethyn",
   "authorUrl": "https://www.aethyn.io",
