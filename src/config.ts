@@ -81,7 +81,36 @@ export function loadSettings(): Settings {
   };
 }
 
-/** Returns a function that redacts the proxy password anywhere it appears. */
-export function redactor(password: string): (s: string) => string {
-  return (s: string): string => (password ? s.split(password).join("***") : s);
+/** Returns a function that redacts proxy credentials anywhere they appear. */
+export function redactor(secrets: string | string[]): (s: string) => string {
+  const secretList = Array.isArray(secrets) ? secrets : [secrets];
+  const valid = secretList.filter(s => s && s.trim() !== "");
+  
+  // Sort secrets by length descending to ensure longest match first
+  const sortedSecrets = [...valid].sort((a, b) => b.length - a.length);
+  
+  return (s: string): string => {
+    let result = s;
+    
+    // (1) Replace every secret followed by any run of [^\s:@'"/]* with '***'
+    // This masks the secret with its country/session/lifetime parts if applicable
+    for (const secret of sortedSecrets) {
+      const escapedSecret = secret.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(escapedSecret + "[^\\s:@'\"/]*", 'g');
+      result = result.replace(pattern, '***');
+    }
+    
+    // (2) Replace any remaining exact secrets with '***', longest first
+    for (const secret of sortedSecrets) {
+      const escapedSecret = secret.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(escapedSecret, 'g');
+      result = result.replace(pattern, '***');
+    }
+    
+    // (3) Replace any user[:pass]@ part of a URL with '$1***@'
+    const urlCredentialPattern = /(\b[a-z][a-z0-9+.-]*:\/\/)[^\/\s@]+@/gi;
+    result = result.replace(urlCredentialPattern, '$1***@');
+    
+    return result;
+  };
 }
