@@ -74,3 +74,176 @@ test("server lists the expected tools and reports the package version", async (t
   });
   assert.equal(shortCountry.result.isError, true);
 });
+
+test("aethyn_navigate rejects file:// URLs before session lookup", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const fileUrl = await request("tools/call", {
+    name: "aethyn_navigate",
+    arguments: { session_id: "x", url: "file:///etc/passwd" },
+  });
+  assert.equal(fileUrl.result.isError, true);
+  const text = fileUrl.result.content[0].text;
+  assert.match(text, /only http\(s\) URLs are allowed/);
+  assert.match(text, /file:/);
+});
+
+test("aethyn_navigate rejects javascript: URLs", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const jsUrl = await request("tools/call", {
+    name: "aethyn_navigate",
+    arguments: { session_id: "x", url: "javascript:alert(1)" },
+  });
+  assert.equal(jsUrl.result.isError, true);
+  const text = jsUrl.result.content[0].text;
+  assert.match(text, /only http\(s\) URLs are allowed/);
+  assert.match(text, /javascript:/);
+});
+
+test("aethyn_navigate accepts https URLs and fails with no-session error", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const httpsUrl = await request("tools/call", {
+    name: "aethyn_navigate",
+    arguments: { session_id: "x", url: "https://example.com" },
+  });
+  assert.equal(httpsUrl.result.isError, true);
+  const text = httpsUrl.result.content[0].text;
+  assert.match(text, /no active session/);
+  assert.doesNotMatch(text, /only http\(s\) URLs/);
+});
+
+test("redactor masks username with rendered parts and URL credentials", async () => {
+  const { redactor } = await import("../dist/config.js");
+  const redact = redactor(["pw", "user1"]);
+  
+  const input = "connect failed for user1-country-de-session-abc:pw at http://user1-country-de:pw@host:8080";
+  const output = redact(input);
+  
+  assert.doesNotMatch(output, /user1/);
+  assert.doesNotMatch(output, /\bpw\b/);
+  assert.doesNotMatch(output, /country-de/);
+  assert.match(output, /http:\/\/\*\*\*@/);
+});
+
+test("redactor ignores empty secrets", async () => {
+  const { redactor } = await import("../dist/config.js");
+  const redact = redactor(["", "  ", "secret"]);
+  
+  const input = "this is a test with secret";
+  const output = redact(input);
+  
+  assert.equal(output, "this is a test with ***");
+});
+
+test("aethyn_click rejects invalid ref format", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const invalidRef = await request("tools/call", {
+    name: "aethyn_click",
+    arguments: { session_id: "x", ref: "e1 >> css=a" },
+  });
+  assert.equal(invalidRef.result.isError, true);
+  const text = invalidRef.result.content[0].text;
+  assert.match(text, /ref must be a snapshot ref/);
+});
+
+test("aethyn_click accepts valid ref formats e12 and f1e3", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  // These should pass validation but fail with no-session error
+  const ref1 = await request("tools/call", {
+    name: "aethyn_click",
+    arguments: { session_id: "x", ref: "e12" },
+  });
+  assert.equal(ref1.result.isError, true);
+  assert.match(ref1.result.content[0].text, /no active session/);
+
+  const ref2 = await request("tools/call", {
+    name: "aethyn_click",
+    arguments: { session_id: "x", ref: "f1e3" },
+  });
+  assert.equal(ref2.result.isError, true);
+  assert.match(ref2.result.content[0].text, /no active session/);
+});
+
+test("aethyn_click enforces 1000 char selector limit", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const longSelector = "a".repeat(1001);
+  const result = await request("tools/call", {
+    name: "aethyn_click",
+    arguments: { session_id: "x", selector: longSelector },
+  });
+  assert.equal(result.result.isError, true);
+  assert.match(result.result.content[0].text, /Invalid|validation|too big|1000/i);
+});
+
+test("aethyn_type enforces 1000 char selector limit", async (t) => {
+  const { proc, request, notify } = startServer();
+  t.after(() => proc.kill());
+
+  await request("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "test", version: "0" },
+  });
+  notify("notifications/initialized");
+
+  const longSelector = "a".repeat(1001);
+  const result = await request("tools/call", {
+    name: "aethyn_type",
+    arguments: { session_id: "x", text: "test", selector: longSelector },
+  });
+  assert.equal(result.result.isError, true);
+  assert.match(result.result.content[0].text, /Invalid|validation|too big|1000/i);
+});

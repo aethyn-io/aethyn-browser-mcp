@@ -11,8 +11,22 @@ import { getCountry, loadCountries, tokenize } from "./locations.js";
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };
 
+function assertHttpUrl(u: string): string | null {
+  try {
+    const protocol = new URL(u).protocol;
+    if (protocol !== 'http:' && protocol !== 'https:') {
+      return `only http(s) URLs are allowed (got '${protocol}')`;
+    }
+    return null;
+  } catch {
+    return `Invalid URL`;
+  }
+}
+
+const REF_RE = /^(f\d+)?e\d+$/;
+
 export function registerTools(server: McpServer, mgr: SessionManager, settings: Settings): void {
-  const redact = redactor(settings.provider.password);
+  const redact = redactor([settings.provider.password, settings.provider.username]);
   const ok = (obj: unknown): ToolResult => ({
     content: [{ type: "text", text: JSON.stringify(obj, null, 2) }],
   });
@@ -111,11 +125,22 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
     },
     async (args): Promise<ToolResult> => {
       try {
+        const protocolError = assertHttpUrl(args.url);
+        if (protocolError) return fail(protocolError);
+        
         const s = mgr.get(args.session_id);
         const resp = await s.page.goto(args.url, { waitUntil: "domcontentloaded", timeout: 45_000 });
+        
+        const finalUrl = s.page.url();
+        const finalProtocol = assertHttpUrl(finalUrl);
+        if (finalProtocol) {
+          await s.page.goto('about:blank', { timeout: 5_000 });
+          return fail(finalProtocol);
+        }
+        
         return ok({
           status: resp?.status() ?? 0,
-          final_url: s.page.url(),
+          final_url: finalUrl,
           title: await s.page.title().catch(() => ""),
         });
       } catch (e) {
@@ -137,8 +162,14 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
     async (args): Promise<ToolResult> => {
       try {
         const s = mgr.get(args.session_id);
+        const currentUrl = s.page.url();
+        const urlError = assertHttpUrl(currentUrl);
+        if (urlError && currentUrl !== 'about:blank') {
+          return fail(`current page is not an http(s) URL: ${currentUrl}`);
+        }
+        
         const format = args.format ?? "markdown";
-        return ok({ url: s.page.url(), format, content: await getContent(s.page, format) });
+        return ok({ url: currentUrl, format, content: await getContent(s.page, format) });
       } catch (e) {
         return fail(`get_content failed: ${(e as Error).message}`);
       }
@@ -156,7 +187,13 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
     async (args): Promise<ToolResult> => {
       try {
         const s = mgr.get(args.session_id);
-        return ok({ url: s.page.url(), snapshot: await ariaSnap(s.page) });
+        const currentUrl = s.page.url();
+        const urlError = assertHttpUrl(currentUrl);
+        if (urlError && currentUrl !== 'about:blank') {
+          return fail(`current page is not an http(s) URL: ${currentUrl}`);
+        }
+        
+        return ok({ url: currentUrl, snapshot: await ariaSnap(s.page) });
       } catch (e) {
         return fail(`snapshot failed: ${(e as Error).message}`);
       }
@@ -170,15 +207,15 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
       description: "Click an element. Prefer a 'ref' from aethyn_snapshot (e.g. 'e12'); or pass a 'selector' (CSS, or Playwright role=/text= engine).",
       inputSchema: {
         session_id: z.string(),
-        ref: z.string().optional().describe("Element ref from aethyn_snapshot, e.g. 'e12'."),
-        selector: z.string().optional().describe("Fallback selector (CSS, role=..., or text=...)."),
+        ref: z.string().regex(REF_RE, 'ref must be a snapshot ref like e12 (or f1e3 inside frames)').optional().describe("Element ref from aethyn_snapshot, e.g. 'e12'."),
+        selector: z.string().max(1000).optional().describe("Fallback selector (CSS, role=..., or text=...)."),
       },
     },
     async (args): Promise<ToolResult> => {
       try {
         if (!args.ref && !args.selector) return fail("provide a 'ref' (from aethyn_snapshot) or a 'selector'.");
         const s = mgr.get(args.session_id);
-        const locator = args.ref ? s.page.locator(`aria-ref=${args.ref}`) : s.page.locator(args.selector as string);
+        const locator = args.ref ? s.page.locator(`aria-ref=${args.ref}`) : s.page.locator(args.selector!);
         await locator.click({ timeout: 15_000 });
         return ok({ ok: true, url: s.page.url() });
       } catch (e) {
@@ -195,8 +232,8 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
       inputSchema: {
         session_id: z.string(),
         text: z.string(),
-        ref: z.string().optional(),
-        selector: z.string().optional(),
+        ref: z.string().regex(REF_RE, 'ref must be a snapshot ref like e12 (or f1e3 inside frames)').optional(),
+        selector: z.string().max(1000).optional(),
         submit: z.boolean().optional().describe("Press Enter after typing."),
       },
     },
@@ -204,7 +241,7 @@ export function registerTools(server: McpServer, mgr: SessionManager, settings: 
       try {
         if (!args.ref && !args.selector) return fail("provide a 'ref' (from aethyn_snapshot) or a 'selector'.");
         const s = mgr.get(args.session_id);
-        const locator = args.ref ? s.page.locator(`aria-ref=${args.ref}`) : s.page.locator(args.selector as string);
+        const locator = args.ref ? s.page.locator(`aria-ref=${args.ref}`) : s.page.locator(args.selector!);
         await locator.fill(args.text, { timeout: 15_000 });
         if (args.submit) await locator.press("Enter");
         return ok({ ok: true, url: s.page.url() });
